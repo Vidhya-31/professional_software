@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Login | Application</title>
+<link rel="stylesheet" href="loginstyle.css">
+</head>
+<body>
+
+<div id="headlogo">
+  <img src="elmack.png" alt="Left Logo" class="head-logo-left">
+  <h1 class="head-title">APPLICATION TITLE</h1>
+  <img src="customerlogo.jpg" alt="Right Logo" class="head-logo-right">
+</div>
+
+<!-- Login Container -->
+<div id="loginContainer">
+  <div class="loginbox">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button id="loginBtn">Login</button>
+    <p id="loginMsg"></p>
+  </div>
+</div>
+
+<script>
+// ✅ Simple login logic
+document.getElementById("loginBtn").addEventListener("click", () => {
+  const user = document.getElementById("username").value.trim();
+  const pass = document.getElementById("password").value.trim();
+  const msg = document.getElementById("loginMsg");
+
+  if (user === "admin" && pass === "1234") {
+    localStorage.setItem("loggedInUser", user);
+    localStorage.setItem("userRole", "admin");
+    window.location.href = "home.html";
+  } 
+   else if (user === "operator" && pass === "1234") {
+    localStorage.setItem("loggedInUser", user);
+    localStorage.setItem("userRole", "operator");
+    window.location.href = "home.html";
+  }
+  else {
+    msg.textContent = "Invalid username or password!";
+    msg.style.color = "red";
+  }
+});
+</script>
+
+</body>
+</html>
